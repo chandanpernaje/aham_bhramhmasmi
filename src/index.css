@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-xs: 26rem;
+  --font-serif: "Noto Serif Kannada", "Noto Serif Devanagari", "Rozha One", Georgia, serif;
+  --font-sans: "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    --gold: #c6923b;
+    --gold-dark: #9a6f23;
+    --gold-light: #f5e4bc;
+    --parchment: #f9f5ed;
+    --parchment-deep: #f2ece0;
+    --maroon: #85221b;
+    --charcoal: #251e1a;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #faf7f2;
+    color: #2b211b;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+.ornament-divider {
+  align-items: center;
+  gap: 0.75rem;
+  display: flex;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  background: linear-gradient(to right, transparent, rgba(198, 146, 59, 0.7), transparent);
+  flex: 1;
+  height: 1px;
+}
+
+/* Hide scrollbar for category pills on mobile */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom scrollbar for mobile drawers / modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 146, 59, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 146, 59, 0.6);
+}
+
+/* ---- Language-specific typography (Kannada / Sanskrit / English) ---- */
+.lang-kn {
+  font-family: "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
+  line-height: 1.9;
+}
+
+.lang-sa {
+  font-family: "Noto Serif Devanagari", "Noto Serif Kannada", serif;
+  line-height: 2;
+  letter-spacing: 0.01em;
+}
+
+.lang-en {
+  font-family: Georgia, "Noto Serif Kannada", serif;
+  line-height: 1.8;
+}
+
+.sanskrit {
+  font-family: "Noto Serif Devanagari", "Noto Serif Kannada", serif;
+}
+
+/* ---- Read-aloud sentence highlight ---- */
+.ra-sentence {
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color .2s, box-shadow .2s;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.ra-sentence:hover {
+  background-color: rgba(198, 146, 59, 0.12);
+}
+
+.ra-sentence.ra-active {
+  background-color: rgba(217, 119, 6, 0.28);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.28);
+}
+
+.dark .ra-sentence.ra-active {
+  background-color: rgba(217, 170, 82, 0.3);
+  box-shadow: 0 0 0 3px rgba(217, 170, 82, 0.3);
+}
+
+/* ---- Subtle multicolor soft glow for Explore Articles button ---- */
+@keyframes multicolor-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.btn-multicolor-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.btn-multicolor-glow::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(115deg,
+      rgba(229, 179, 92, 0.7),
+      rgba(249, 115, 22, 0.6),
+      rgba(236, 72, 153, 0.55),
+      rgba(139, 92, 246, 0.55),
+      rgba(20, 184, 166, 0.55),
+      rgba(229, 179, 92, 0.7));
+  background-size: 300% 300%;
+  filter: blur(11px);
+  opacity: 0.42;
+  transition: opacity 0.4s ease, filter 0.4s ease, inset 0.4s ease;
+  animation: multicolor-drift 14s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-multicolor-glow:hover::before,
+.btn-multicolor-glow:focus-visible::before {
+  opacity: 0.68;
+  filter: blur(14px);
+  inset: -6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-multicolor-glow::before {
+    animation: none;
+    transition: none;
+  }
+}
